@@ -1,6 +1,13 @@
 ﻿# FinTech Payment Reconciliation & Credit Risk Analytics
 
-An end-to-end SQL, Python, and Excel analytics project auditing a digital lending and payments platform across **910 loans (₹9.53 Cr disbursed)** and **6,144 payment/settlement events**. The pipeline reconciles internal ledger records against external payment gateway settlements to isolate revenue leakage, and models loan-level **Days Past Due (DPD)** and **Portfolio at Risk (PAR 30 / PAR 90)** across borrower segments.
+**Live Interactive Dashboard:** [Open Streamlit App](https://fintech-reconciliation-risk-analytics.streamlit.app/)
+
+An end-to-end SQL, Python, Excel, and Streamlit analytics project auditing a digital lending and payments platform across **910 loans (₹9.53 Cr disbursed)** and **6,144 payment/settlement events**. The pipeline reconciles internal ledger records against external payment gateway settlements to isolate revenue leakage, and models loan-level **Days Past Due (DPD)** and **Portfolio at Risk (PAR 30 / PAR 90)** across borrower segments.
+
+---
+
+## Dashboard Preview
+![FinTech Reconciliation & Credit Risk Dashboard](dashboard/dashboard_preview.png)
 
 ---
 
@@ -13,23 +20,27 @@ An end-to-end SQL, Python, and Excel analytics project auditing a digital lendin
 ## Architecture & Tech Stack
 - **Database & Data Generation:** Python (`sqlite3`, `csv`, `pathlib`) generating a 5-table relational schema (`customers`, `loans`, `repayment_schedules`, `ledger_transactions`, `gateway_settlements`)
 - **Analytics Layer:** Modular SQLite views using CTEs, `LEFT` anti-joins, `UNION ALL` full-reconciliation patterns, and `julianday()` aging logic
-- **Executive Reporting:** Automated Excel workbook (`openpyxl`) featuring KPI summary cards, embedded charts, conditional risk formatting, and a filtered `Recon_Exceptions` audit tab
+- **Executive Excel Reporting:** Automated workbook (`openpyxl`) featuring KPI summary cards, embedded charts, conditional risk formatting, and a filtered `Recon_Exceptions` audit tab
+- **Interactive Web Dashboard:** Streamlit and Plotly (`app.py`) with dynamic sidebar filters (credit band, channel, city tier, payment mode), interactive charts, and one-click CSV export for filtered reconciliation exceptions
 
     fintech-reconciliation-risk-analytics/
+    ├── app.py                        # Interactive Streamlit & Plotly dashboard
+    ├── requirements.txt              # Python dependencies for web app
     ├── data/
-    │   ├── raw/                  # Normalized source CSVs
-    │   ├── processed/            # Exported SQL view outputs
-    │   └── fintech_analytics.db  # SQLite relational database
+    │   ├── raw/                      # Normalized source CSVs
+    │   ├── processed/                # Exported SQL view outputs
+    │   └── fintech_analytics.db      # SQLite relational database
     ├── scripts/
-    │   ├── generate_data.py      # Reproducible dataset & schema generator
-    │   ├── run_analysis.py       # Executes SQL views & exports CSVs
-    │   └── build_dashboard.py    # Builds executive Excel KPI workbook
+    │   ├── generate_data.py          # Reproducible dataset & schema generator
+    │   ├── run_analysis.py           # Executes SQL views & exports CSVs
+    │   └── build_dashboard.py        # Builds executive Excel KPI workbook
     ├── sql/
     │   ├── 01_data_quality_audit.sql
     │   ├── 02_payment_reconciliation.sql
     │   └── 03_delinquency_par_analysis.sql
     └── dashboard/
-        └── fintech_kpi_dashboard.xlsx
+        ├── fintech_kpi_dashboard.xlsx
+        └── dashboard_preview.png
 
 ---
 
@@ -76,7 +87,8 @@ An end-to-end SQL, Python, and Excel analytics project auditing a digital lendin
 
 ## How to Reproduce Locally
 
-    pip install openpyxl
+    pip install -r requirements.txt openpyxl
     python scripts/generate_data.py
     python scripts/run_analysis.py
     python scripts/build_dashboard.py
+    streamlit run app.py
