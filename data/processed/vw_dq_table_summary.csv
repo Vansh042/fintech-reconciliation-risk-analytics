@@ -1,0 +1,6 @@
+table_name,row_count
+customers,800
+loans,910
+repayment_schedules,8211
+ledger_transactions,6129
+gateway_settlements,6018
